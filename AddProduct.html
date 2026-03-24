@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="main.css">
+	<link rel="stylesheet" href="addProduct.css">
+</head>
+
+<body>
+    <div id="header-container"></div>
+    
+    <main>
+         <!-- Back Button -->
+        <div class="addProductBack">
+            <a href="#" id="backLink">
+    		<i class='bx bx-arrow-back'></i>
+</a>
+        </div>
+        
+        <!-- Add Product Form -->
+        <div class="add-product">
+            <h1>Add New Product</h1>
+            <form action="ProductMain" method="post" id="productForm">
+                <table>
+                    <tr>
+                        <td>Name:</td>
+                        <td><input type="text" name="pName" required /></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Price:</td>
+                        <td><input type="number" name="pPrice" min="1" step="1"required /></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Category:</td>
+                        <td><input type="text" name="pCategory" /></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Quantity:</td>
+                        <td><input type="number" name="pQty" min="0" step="1" required /></td>
+                    </tr>
+           
+                    <tr>
+                        <td colspan="2"><input type="submit" value="Save Product"/></td>
+                    </tr>
+                    
+                </table>
+            </form>
+            
+            <br>
+            	<a href="ViewProduct">View Products</a>
+        </div>
+    </main>
+    
+    <div id="footer-container"></div>
+    <script src="index.js"></script>
+    
+  <script>
+    // Function to get query parameters from the URL
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    // Get the role from the query parameter
+    const role = getQueryParam('role');
+
+    // Log the role for debugging
+    console.log('Role:', role);
+
+    // Find the back button element
+    const backLink = document.getElementById('backLink');
+    if (!backLink) 
+    {
+        console.error('Back button element not found!');
+    }
+
+    // Set the back button's href based on the role
+    if (role === 'admin') 
+    {
+    backLink.href = 'Admin.html?role=admin';
+	} 
+    
+    else if (role === 'employee') 
+    {
+    backLink.href = 'Employee.html?role=employee';
+	} 
+    
+    else
+    {
+    backLink.href = 'RoleSelection.html'; // fallback
+	}
+
+</script>
+
+</body>
+</html>
